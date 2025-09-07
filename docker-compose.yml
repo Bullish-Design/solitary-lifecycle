@@ -1,0 +1,27 @@
+# docker-compose.yml
+services:
+  dev:
+    container_name: my-dev-container
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKDIR: /workspace
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - nix-store:/nix
+    environment:
+      - PYTHONPATH=/workspace
+    stdin_open: true
+    tty: true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "print('health_check')"]
+      interval: 5s
+      timeout: 10s
+      start_period: 30s
+      retries: 5
+
+volumes:
+  nix-store:
+    driver: local

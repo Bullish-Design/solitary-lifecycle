@@ -1,0 +1,14 @@
+# requirements-dev.txt
+# Core dependencies from pyproject.toml
+docker>=7.0.0
+pydantic>=2.0.0
+rich>=13.0.0
+
+# Development and testing
+pytest>=8.0.0
+pytest-cov>=4.0.0
+mypy>=1.10.0
+ruff>=0.4.0
+
+# Optional: for integration testing
+pytest-docker>=2.0.0
